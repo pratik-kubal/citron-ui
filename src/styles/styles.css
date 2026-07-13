@@ -1,0 +1,5 @@
+/* Citron UI — single stylesheet entry.
+   Import this once in your app: `import "citron-ui/styles.css";`
+   It pulls in the full transitive closure (tokens + component styles). */
+@import "./tokens.css";
+@import "./components.css";

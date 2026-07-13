@@ -1,0 +1,91 @@
+/* ============================================================================
+   Citron UI — design tokens
+   Extracted from pratik-kubal.com's ".pk-root" v2 design system.
+
+   All tokens are scoped under `.ck-root` and prefixed `--ck-*` so they never
+   collide with a host app's own custom properties. Wrap your app in an element
+   with `class="ck-root"` to opt into the system.
+
+   Three themes — Light (base), Dark, Noir (`bw`) — are selected by a
+   `data-theme` attribute. The selectors below match whether `data-theme` lives
+   on an ANCESTOR (e.g. <html>, the usual next-themes / ThemeProvider target) OR
+   directly on the `.ck-root` element itself, so either wiring works.
+   ============================================================================ */
+
+.ck-root {
+  /* — type families ——————————————————————————————————————————————
+     Load "Space Grotesk", "Geist" and "Geist Mono" in your app (next/font,
+     @fontsource, Google Fonts, …). The stack degrades to system fonts if absent. */
+  --ck-font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --ck-font-body: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ck-font-mono: "Geist Mono", ui-monospace, "JetBrains Mono", monospace;
+
+  /* — color: LIGHT (base) —————————————————————————————————————————— */
+  --ck-bg: #f4f5f0;
+  --ck-surface: #fcfcf8;
+  --ck-ink: #16170f;
+  --ck-muted: #4c4f44; /* AAA: ~7.5:1 on --ck-bg */
+  --ck-line: #d7d9ce;
+  --ck-accent-text: #475300; /* AAA: ~7.5:1 on --ck-bg */
+  --ck-accent: #6f7d00;
+  --ck-accent-fill: #c7dd3a; /* the signature citron */
+  --ck-on-accent: #1f2400;
+  --ck-spark: #8c1722;
+  --ck-line-w: 1px;
+
+  /* — type scale (fluid clamp) ———————————————————————————————————— */
+  --ck-step-0: clamp(1rem, 0.95rem + 0.25vw, 1.13rem);
+  --ck-step-1: clamp(1.25rem, 1.16rem + 0.45vw, 1.5rem);
+  --ck-step-2: clamp(1.56rem, 1.41rem + 0.75vw, 2rem);
+  --ck-step-3: clamp(1.95rem, 1.71rem + 1.2vw, 2.67rem);
+  --ck-step-4: clamp(2.44rem, 2.06rem + 1.9vw, 3.55rem);
+  --ck-step-5: clamp(3rem, 2.3rem + 3vw, 5rem);
+
+  /* — radius / shadow / focus ————————————————————————————————————— */
+  --ck-radius-0: 0px;
+  --ck-radius-1: 2px;
+  --ck-radius-pill: 999px;
+  --ck-shadow-block: 3px 3px 0 0 var(--ck-ink); /* hard offset block shadow */
+  --ck-focus-ring: 0 0 0 2px var(--ck-bg), 0 0 0 4px var(--ck-accent);
+
+  /* — base surface ——————————————————————————————————————————————— */
+  background: var(--ck-bg);
+  color: var(--ck-ink);
+  font-family: var(--ck-font-body);
+  font-size: var(--ck-step-0);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* — DARK ————————————————————————————————————————————————————————— */
+[data-theme="dark"] .ck-root,
+.ck-root[data-theme="dark"] {
+  --ck-bg: #101109;
+  --ck-surface: #2a2e22;
+  --ck-ink: #ecede2;
+  --ck-muted: #a4a794;
+  --ck-line: #454b38;
+  --ck-accent-text: #c7dd3a;
+  --ck-accent: #c7dd3a;
+  --ck-accent-fill: #c7dd3a;
+  --ck-on-accent: #1f2400;
+  --ck-spark: #b02334;
+  --ck-line-w: 1px;
+}
+
+/* — NOIR (bw) ———————————————————————————————————————————————————— */
+[data-theme="bw"] .ck-root,
+.ck-root[data-theme="bw"] {
+  --ck-bg: #edeae0;
+  --ck-surface: #f6f4ec;
+  --ck-ink: #14130f;
+  --ck-muted: #4e4940; /* AAA: ~7.4:1 on --ck-bg */
+  --ck-line: #14130f;
+  --ck-accent-text: #14130f;
+  --ck-accent: #14130f;
+  --ck-accent-fill: #14130f;
+  --ck-on-accent: #edeae0;
+  --ck-spark: #14130f;
+  --ck-line-w: 1.5px;
+}

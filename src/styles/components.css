@@ -1,0 +1,162 @@
+/* ============================================================================
+   Citron UI — component styles
+   Plain CSS, no build step, no utility framework. Every class reads the --ck-*
+   tokens from tokens.css, so all three themes flow through automatically.
+   Class vocabulary is prefixed `ck-`; BEM-style modifiers use `--`.
+   ============================================================================ */
+
+/* Themed text selection — citron block in Light/Dark, ink block in Noir. */
+.ck-root ::selection {
+  background: #c7dd3a;
+  color: #1f2400;
+}
+[data-theme="bw"] .ck-root ::selection,
+.ck-root[data-theme="bw"] ::selection {
+  background: #14130f;
+  color: #edeae0;
+}
+
+/* Keyboard focus ring on every interactive (>=2px / 3:1 contrast). */
+.ck-root :is(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--ck-focus-ring);
+}
+
+/* ── Button ─────────────────────────────────────────────────────────────────
+   Shared base + three brand variants. The signature interaction: on hover the
+   control nudges up-left 1px and drops a hard block shadow. */
+.ck-btn {
+  font-family: var(--ck-font-body);
+  font-weight: 500;
+  border-radius: var(--ck-radius-1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ck-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--ck-shadow-block);
+}
+.ck-btn:disabled,
+.ck-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ck-btn--outline {
+  font-size: 0.85rem;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: var(--ck-line-w) solid var(--ck-line);
+  color: var(--ck-ink);
+  background: transparent;
+}
+.ck-btn--cta {
+  font-size: 1rem;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: var(--ck-line-w) solid var(--ck-line);
+  color: var(--ck-ink);
+  background: transparent;
+}
+.ck-btn--fill {
+  font-size: 1rem;
+  min-height: 44px;
+  padding: 10px 22px;
+  background: var(--ck-accent-fill);
+  color: var(--ck-on-accent);
+  border: var(--ck-line-w) solid var(--ck-accent-fill);
+}
+
+/* ── ThemeToggle ────────────────────────────────────────────────────────────
+   3-segment segmented control. The pressed segment fills with citron. */
+.ck-toggle {
+  display: inline-flex;
+  border: var(--ck-line-w) solid var(--ck-line);
+  border-radius: var(--ck-radius-1);
+  overflow: hidden;
+  font-family: var(--ck-font-mono);
+  font-size: 0.78rem;
+}
+.ck-toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ck-muted);
+  padding: 8px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: 0.02em;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.ck-toggle button + button {
+  border-left: var(--ck-line-w) solid var(--ck-line);
+}
+.ck-toggle button[aria-pressed="true"] {
+  background: var(--ck-accent-fill);
+  color: var(--ck-on-accent);
+  font-weight: 500;
+}
+
+/* ── Tag ────────────────────────────────────────────────────────────────────
+   Mono outlined chip for tech/skill labels. */
+.ck-tag {
+  display: inline-block;
+  font-family: var(--ck-font-mono);
+  font-size: 0.75rem;
+  color: var(--ck-ink);
+  border: var(--ck-line-w) solid var(--ck-line);
+  border-radius: var(--ck-radius-1);
+  padding: 4px 10px;
+}
+
+/* ── Kicker ─────────────────────────────────────────────────────────────────
+   Uppercase mono eyebrow above a heading. */
+.ck-kicker {
+  font-family: var(--ck-font-mono);
+  font-size: 1rem;
+  color: var(--ck-accent-text);
+  letter-spacing: 0.04em;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+/* ── Wordmark ───────────────────────────────────────────────────────────────
+   Mono wordmark / logo with an accent-colored trailing dot. */
+.ck-wordmark {
+  font-family: var(--ck-font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ck-ink);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.ck-wordmark__dot {
+  color: var(--ck-accent-text);
+}
+
+/* ── Surface ────────────────────────────────────────────────────────────────
+   Paper panel. `--interactive` generalizes the button's hover motif to a card:
+   a hard block shadow that snaps in as the surface nudges up-left. */
+.ck-surface {
+  background: var(--ck-surface);
+  color: var(--ck-ink);
+  border: var(--ck-line-w) solid var(--ck-line);
+  border-radius: var(--ck-radius-1);
+  padding: 20px;
+}
+.ck-surface--shadow {
+  box-shadow: var(--ck-shadow-block);
+}
+.ck-surface--interactive {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ck-surface--interactive:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--ck-shadow-block);
+}
